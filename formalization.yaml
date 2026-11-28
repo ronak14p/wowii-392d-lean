@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: Two matchings bound the 2-domination number
+  description: The 2-domination number is at most the number of leaves plus the matching numbers of the
+    graph and the subgraph outside the second open neighborhood of its leaves. This proves Graffiti.pc
+    392d and holds without isolated vertices even in disconnected graphs.
+  authors:
+  - Ronak Patel (Avon Labs)
+  responsible_maintainers:
+  - Ronak Patel (Avon Labs)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C70
+sources:
+- title: Two matchings bound the 2-domination number
+  authors:
+  - Ronak Patel (Avon Labs)
+  type: original-proof
+  relationship: other
+  location: Accompanying manuscript, paper.pdf
+- title: Written on the Wall II, entry 392d
+  authors:
+  - Ermelinda DeLaViña
+  type: conjecture list
+  relationship: background
+  location: https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/8bd9f691fd56a2ba070ba3a2cb3b6c8750ad6d71/data/wow2_rows_html.json
+- title: Bounds on the k-domination number of a graph
+  authors:
+  - Ermelinda DeLaViña
+  - Wayne Goddard
+  - Michael A. Henning
+  - Ryan Pepper
+  - Emil R. Vaughan
+  type: paper
+  relationship: background
+  location: https://doi.org/10.1016/j.aml.2011.01.013
+- title: Graffiti.pc on the 2-domination number of a graph
+  authors:
+  - Ermelinda DeLaViña
+  - Craig E. Larson
+  - Ryan Pepper
+  - Bill Waller
+  type: paper
+  relationship: background
+  location: https://math1um.github.io/Research/r07.pdf
+related_formalizations: []
+status:
+  scope: The 2-domination number is at most the number of leaves plus the matching numbers of the graph
+    and the subgraph outside the second open neighborhood of its leaves. This proves Graffiti.pc 392d
+    and holds without isolated vertices even in disconnected graphs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: Codex
+    tool_setup: Lean 4, Mathlib, Hall marriage theorem, bipartite vertex covers, and exhaustive Python
+      enumeration.
+    cost:
+      wall_time: Less than one day
+      spend_usd: not tracked
+      hardware: Local workstation
+    prompting_notes: Find and formally verify a proof of an open mathematical problem.
+  spend_usd: not tracked
+  notes: An AI assistant helped develop the mathematics, implement and test the formal proof, and prepare
+    the manuscript.
+fidelity:
+  divergences: The matching number on an induced subgraph maximizes the number of first endpoints of disjoint
+    edges having both endpoints in its specified vertex set. Open neighborhood is the union of the individual
+    neighborhoods. The original and strengthened bounds are stated using numerical invariants.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Local machine verification and independent Python computations. External review pending.
+alignment:
+  namespace: MatchingBudget
+  statements:
+  - source: Written on the Wall II, entry 392d
+    lean: MatchingBudget.conjecture392d
+    module: Solution
+    status: proved
+    note: The original matching bound with the set of minimum-degree vertices.
+  - source: Written on the Wall II, entry 392d
+    lean: MatchingBudget.leaves_bound
+    module: Solution
+    status: proved
+    note: The bound using the number of leaves for graphs without isolated vertices.
+acknowledgements: Lean and Mathlib contributors.

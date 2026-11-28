@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Two matchings bound the 2-domination number}
+\author{Ronak Patel (Avon Labs)}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite simple graph without isolated vertices, let $P$ be the set of leaves and let $B$ consist of the vertices with no neighbor in the open neighborhood of $P$. We prove $\gamma_2(G)\leq |P|+\mu(G)+\mu(G[B])$. This implies Graffiti.pc Conjecture 392d and is sharp on connected graphs of every order at least four.
+\end{abstract}
+
+A set is \emph{2-dominating} if every vertex outside it has at least two distinct neighbors in it. Write $\gamma_2(G)$ for the minimum size of such a set and $\mu(G)$ for the matching number. Write $N(X)$ for the union of the open neighborhoods of the vertices of $X$. In particular $N(X)$ can meet $X$. If $P$ is the set of degree-one vertices and $A_\delta$ is the set of minimum-degree vertices, the January 2010 entry 392d in \emph{Written on the Wall II} proposes
+\[
+  \gamma_2(G)\leq \mu(G)+\mu(G[V\setminus N(N(P))])+|A_\delta|
+\]
+for connected graphs on more than two vertices~\cite{catalog}. Matching bounds based on deleting low-degree vertices and domination bounds using neighborhoods of pendants appear in earlier work~\cite{implications,bounds}.
+
+\begin{lemma}
+Let $A$ be an independent set of a finite simple graph $H$. There is a set $C$ of size at most $\mu(H)$ with the following properties. Every nonisolated vertex outside $C$ has a neighbor in $C$, and every neighbor of every vertex in $A\setminus C$ belongs to $C$.
+\end{lemma}
+\begin{proof}
+Color $A$ red and $N(A)$ blue. Extend the coloring to maximize the number of vertices incident with an edge whose endpoints have different colors. If a nonisolated vertex has no such edge, it has the same color as all its neighbors. The prescribed vertices of $N(A)$ and all nonisolated vertices of $A$ already have an edge to the other color. We can therefore switch this vertex, creating crossing edges and losing none. This contradicts maximality. The crossing edges form a bipartite spanning subgraph, and all edges incident to $A$ cross. By K\H{o}nig's theorem, this subgraph has a vertex cover $C$ of size equal to its matching number, which is at most $\mu(H)$. Any vertex outside $C$ has all of its crossing neighbors in $C$.
+\end{proof}
+
+\begin{theorem}
+Let $G$ have no isolated vertices. Put $B=V(G)\setminus N(N(P))$. Then
+\[
+ \gamma_2(G)\leq |P|+\mu(G)+\mu(G[B]).
+\]
+\end{theorem}
+\begin{proof}
+Apply the lemma to $G[B]$ with empty prescribed set. Obtain a set $J$ of size at most $\mu(G[B])$ that dominates its nonisolated vertices. Write $S=N(P)\setminus P$ and take $Q=P\cup S\cup J$. In the graph induced by $V\setminus Q$, let $A$ consist of vertices with no neighbor in $Q$. This set is independent. Indeed, $N(P)\subseteq Q$, so every vertex of $A$ belongs to $B$. If two were adjacent, they would be nonisolated in $G[B]$. Each would belong to $J$ or have a neighbor in $J$, contradicting the definition of $A$.
+
+Apply the lemma to $G-Q$ with this prescribed set $A$, obtaining $C$. We claim that $Q\cup C$ is 2-dominating. Each vertex $x$ outside the union has degree at least two since $P\subseteq Q$. If $x\in A$, all its neighbors in $G$ lie in $G-Q$ and hence in $C$. If $x$ has just one neighbor in $Q$, it has positive degree in $G-Q$ and thus a neighbor in $C$. Two neighbors in $Q$ already suffice in the remaining case.
+
+For each $s\in S$ choose an adjacent leaf. The resulting edges form a matching since a leaf has a unique neighbor and $S$ is disjoint from $P$. These edges have both endpoints in $Q$, so they extend a maximum matching of $G-Q$ to a matching in $G$. Consequently
+\[
+ |S|+|C|\leq |S|+\mu(G-Q)\leq\mu(G).
+\]
+Adding $|P|+|J|$ proves the inequality. A connected graph of order greater than two has positive minimum degree and $P\subseteq A_\delta$, giving the catalog statement.
+\end{proof}
+
+\paragraph{Sharpness.}
+Attach $m\geq1$ leaves to a single vertex $u$ of a triangle. Every 2-dominating set contains the leaves and at least two triangle vertices. If $u$ is omitted and only one of the other two is chosen, the omitted degree-two triangle vertex has only one chosen neighbor. Selecting $u$ alone also leaves a degree-two triangle vertex with only one chosen neighbor. Any two triangle vertices together with the leaves suffice. Here $\mu(G)=2$ and $B=\{u\}$, so the two sides are both $m+2$.
+
+\paragraph{Verification.}
+Lean verifies the theorem for all finite simple graphs of positive minimum degree and the connected catalog statement. It derives the bipartite matching certificate from Hall's theorem in Mathlib. The Python verifier computes the domination number by subset search and both matching numbers by an independent recurrence for every labeled graph without isolated vertices on two through six vertices.
+
+\paragraph{Disclosure and license.}
+An AI assistant helped develop the proof, implement and check the formalization, and prepare the manuscript. This work is licensed under Apache-2.0.
+\begin{thebibliography}{3}
+\bibitem{catalog} E. DeLaVi\~na, \emph{Written on the Wall II, Conjectures of Graffiti.pc}, entry 392d, January 2010. \href{https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/8bd9f691fd56a2ba070ba3a2cb3b6c8750ad6d71/data/wow2_rows_html.json}{Archived source row and original HTML.}
+\bibitem{implications} E. DeLaVi\~na, W. Goddard, M. A. Henning, R. Pepper, and E. R. Vaughan, \emph{Bounds on the $k$-domination number of a graph}, \emph{Applied Mathematics Letters}, 2011. \href{https://doi.org/10.1016/j.aml.2011.01.013}{Journal article.}
+\bibitem{bounds} E. DeLaVi\~na, C. E. Larson, R. Pepper, and B. Waller, \emph{Graffiti.pc on the 2-domination number of a graph}. \href{https://math1um.github.io/Research/r07.pdf}{Authors' manuscript.}
+\end{thebibliography}
+\end{document}
