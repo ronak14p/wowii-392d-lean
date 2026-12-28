@@ -1,13 +1,17 @@
-version: v0.4
+version: "v0.4"
 project:
   name: Two matchings bound the 2-domination number
   description: The 2-domination number is at most the number of leaves plus the matching numbers of the
     graph and the subgraph outside the second open neighborhood of its leaves. This proves Graffiti.pc
     392d and holds without isolated vertices even in disconnected graphs.
   authors:
-  - Ronak Patel (Avon Labs)
+  - name: Ronak Patel
+    github: ronak14p
+    orcid: 0009-0000-8632-162X
   responsible_maintainers:
-  - Ronak Patel (Avon Labs)
+  - name: Ronak Patel
+    github: ronak14p
+    orcid: 0009-0000-8632-162X
   license: Apache-2.0
 classification:
   arxiv:
@@ -18,14 +22,14 @@ classification:
 sources:
 - title: Two matchings bound the 2-domination number
   authors:
-  - Ronak Patel (Avon Labs)
+  - Ronak Patel
   type: original-proof
   relationship: other
   location: Accompanying manuscript, paper.pdf
 - title: Written on the Wall II, entry 392d
   authors:
   - Ermelinda DeLaViña
-  type: conjecture list
+  type: other
   relationship: background
   location: https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/8bd9f691fd56a2ba070ba3a2cb3b6c8750ad6d71/data/wow2_rows_html.json
 - title: Bounds on the k-domination number of a graph
